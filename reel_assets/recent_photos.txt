@@ -1,8 +1,3 @@
-city/own_car.jpg
-city/s011.jpg
-lesson/c56926.jpg
-keys/c09968.jpg
-keys/s312.jpg
 keys/c28185.jpg
 road/s342.jpg
 lesson/c88491.jpg
@@ -58,3 +53,8 @@ keys/c63738.jpg
 keys/s316.jpg
 city/s412.jpg
 lesson/own_lesson.jpg
+highway/s204.jpg
+highway/s212.jpg
+mirror/s144.jpg
+mirror/c00149.jpg
+road/c16258.jpg
