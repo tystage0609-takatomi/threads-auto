@@ -1,9 +1,11 @@
 """Threads 自動投稿スクリプト
 
 posts.csv の「未投稿」の先頭1件を Threads に投稿し、投稿日時を記録する。
-GitHub Actions から1日2回（6:30 / 9:00 JST）呼ばれる。
-  - 平日（祝日以外）… 6:30 の回だけ投稿
-  - 土日祝         … 9:00 の回だけ投稿
+GitHub Actions の予約は1時間以上遅れることがあるので、予定の時刻より早めに何回か起動し、
+予定の時刻（下）になるまで待ってから投稿する。2回目以降の起動は「本日は投稿済み」でスキップ。
+  - 平日（祝日以外）… 6:30 に投稿
+  - 土日祝         … 9:00 に投稿
+  - 指導員募集（月・木）… 17:00 に投稿
 
 使い方:
   python post.py weekday   # 6:30 の回
@@ -30,6 +32,22 @@ CSV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "posts.csv")
 API = "https://graph.threads.net/v1.0"
 MAX_LEN = 500  # Threads の文字数上限
 FIELDS = ["id", "text", "posted_at"]
+POST_TIME = {"weekday": (6, 30), "weekend": (9, 0), "recruit": (17, 0)}
+
+
+def wait_until(slot):
+    """予定の時刻より前に起動したときは、その時刻まで待つ。待ったあとの現在時刻を返す。"""
+    now = datetime.now(JST)
+    if slot in POST_TIME and os.environ.get("DRY_RUN") != "1":
+        h, m = POST_TIME[slot]
+        target = now.replace(hour=h, minute=m, second=0, microsecond=0)
+        wait = (target - now).total_seconds()
+        if 0 < wait <= 3 * 3600:
+            print(f"{target:%H:%M} まで {int(wait // 60)} 分待ちます")
+            sys.stdout.flush()
+            time.sleep(wait)
+            now = datetime.now(JST)
+    return now
 
 
 def is_offday(d):
@@ -95,6 +113,8 @@ def recruit(now, force=False):
     if today < RECRUIT_START and not force:
         print(f"指導員募集の投稿は {RECRUIT_START} から開始のためスキップ")
         return
+    if not force:
+        now = wait_until("recruit")
     with open(RECRUIT_PATH, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
     if any(r.get("posted_at", "").startswith(today.isoformat()) for r in rows) and not force:
@@ -131,6 +151,12 @@ def main():
     if slot == "weekend" and not off:
         print(f"{today} は平日のため 9:00 の回はスキップ")
         return
+
+    # 投稿済みなら待たずに終わる。まだなら予定の時刻まで待つ
+    if slot != "test" and any(r.get("posted_at", "").startswith(today.isoformat()) for r in load_posts()):
+        print("本日は投稿済みのためスキップ")
+        return
+    now = wait_until(slot)
 
     rows = load_posts()
 

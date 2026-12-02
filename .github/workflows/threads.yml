@@ -2,9 +2,26 @@
 
 on:
   schedule:
-    - cron: "30 21 * * *"  # 毎日 6:30 JST（平日用）
-    - cron: "0 0 * * *"    # 毎日 9:00 JST（土日祝用）
-    - cron: "0 8 * * 1,4"  # 毎週月・木 17:00 JST（指導員募集・2026-11-23から）
+    # GitHub の予約は1時間以上遅れることがあるので、早めに何回か起動して
+    # post.py が予定の時刻まで待ってから投稿する（2回目以降は投稿済みでスキップ）
+    # 平日用 6:30 JST … 4:23 / 4:53 / 5:23 / 5:53 / 6:13 JST に起動
+    - cron: "23 19 * * *"
+    - cron: "53 19 * * *"
+    - cron: "23 20 * * *"
+    - cron: "53 20 * * *"
+    - cron: "13 21 * * *"
+    # 土日祝用 9:00 JST … 6:53 / 7:23 / 7:53 / 8:23 / 8:43 JST に起動
+    - cron: "53 21 * * *"
+    - cron: "23 22 * * *"
+    - cron: "53 22 * * *"
+    - cron: "23 23 * * *"
+    - cron: "43 23 * * *"
+    # 指導員募集（月・木）17:00 JST … 14:53 / 15:23 / 15:53 / 16:23 / 16:43 JST に起動
+    - cron: "53 5 * * 1,4"
+    - cron: "23 6 * * 1,4"
+    - cron: "53 6 * * 1,4"
+    - cron: "23 7 * * 1,4"
+    - cron: "43 7 * * 1,4"
   workflow_dispatch:
     inputs:
       kind:
@@ -53,12 +70,12 @@ jobs:
             else
               python post.py test
             fi
-          elif [ "${{ github.event.schedule }}" = "30 21 * * *" ]; then
-            python post.py weekday
-          elif [ "${{ github.event.schedule }}" = "0 8 * * 1,4" ]; then
-            python post.py recruit
           else
-            python post.py weekend
+            case "${{ github.event.schedule }}" in
+              *"* * 1,4") python post.py recruit ;;
+              "23 19 * * *"|"53 19 * * *"|"23 20 * * *"|"53 20 * * *"|"13 21 * * *") python post.py weekday ;;
+              *) python post.py weekend ;;
+            esac
           fi
 
       - name: 投稿記録を保存（Threads）
@@ -81,7 +98,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python ig_post.py "${{ inputs.post_id }}"
-          elif [ "${{ github.event.schedule }}" = "0 8 * * 1,4" ]; then
+          elif [[ "${{ github.event.schedule }}" == *"* * 1,4" ]]; then
             python ig_post.py recruit
           else
             python ig_post.py
