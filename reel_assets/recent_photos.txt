@@ -1,9 +1,3 @@
-night/c88957.jpg
-parking/s110.jpg
-road/c16258.jpg
-drink/c38491.jpg
-drink/s318.jpg
-drink/c33477.jpg
 drink/c60701.jpg
 road/s193.jpg
 keys/c18987.jpg
@@ -58,3 +52,9 @@ crosswalk/s023.jpg
 mirror/s138.jpg
 mirror/s128.jpg
 road/s363.jpg
+drink/c22388.jpg
+drink/c48321.jpg
+drink/c69454.jpg
+cone/c77049.jpg
+city/s000.jpg
+road/s186.jpg
