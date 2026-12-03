@@ -1,9 +1,3 @@
-interior/s151.jpg
-road/s237.jpg
-interior/c31841.jpg
-interior/s203.jpg
-interior/s194.jpg
-road/c49286.jpg
 lesson/c02290.jpg
 meter/s088.jpg
 meter/s075.jpg
@@ -58,3 +52,9 @@ city/own_car.jpg
 crosswalk/s000.jpg
 crosswalk/s266.jpg
 road/s348.jpg
+keys/c03480.jpg
+cone/s381.jpg
+keys/c43225.jpg
+keys/s309.jpg
+keys/c18987.jpg
+road/c15783.jpg
