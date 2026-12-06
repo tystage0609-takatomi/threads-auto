@@ -1,9 +1,3 @@
-keys/c03948.jpg
-keys/c63738.jpg
-keys/s316.jpg
-city/s412.jpg
-lesson/own_lesson.jpg
-highway/s204.jpg
 highway/s212.jpg
 mirror/s144.jpg
 mirror/c00149.jpg
@@ -58,3 +52,9 @@ wheel/c31841.jpg
 wheel/s058.jpg
 wheel/c50546.jpg
 road/s193.jpg
+meter/s088.jpg
+meter/s073.jpg
+meter/s075.jpg
+lesson/c02290.jpg
+meter/s076.jpg
+road/c49286.jpg
