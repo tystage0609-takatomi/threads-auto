@@ -1,7 +1,3 @@
-highway/s212.jpg
-mirror/s144.jpg
-mirror/c00149.jpg
-road/c16258.jpg
 mirror/c09900.jpg
 crosswalk/s007.jpg
 mirror/c08258.jpg
@@ -58,3 +54,7 @@ meter/s075.jpg
 lesson/c02290.jpg
 meter/s076.jpg
 road/c49286.jpg
+keys/s316.jpg
+keys/c09968.jpg
+lesson/own_lesson.jpg
+road/s184.jpg
