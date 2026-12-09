@@ -1,8 +1,3 @@
-city/s410.jpg
-lesson/c88491.jpg
-meter/s078.jpg
-keys/c28185.jpg
-keys/s312.jpg
 meter/s065.jpg
 road/s244.jpg
 mirror/c98171.jpg
@@ -58,3 +53,8 @@ city/s400.jpg
 city/s412.jpg
 city/c49286.jpg
 road/s237.jpg
+city/s025.jpg
+keys/s313.jpg
+highway/s210.jpg
+lesson/c56926.jpg
+road/s342.jpg
