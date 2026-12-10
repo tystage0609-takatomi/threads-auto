@@ -1,9 +1,3 @@
-meter/s065.jpg
-road/s244.jpg
-mirror/c98171.jpg
-mirror/s283.jpg
-crosswalk/s023.jpg
-mirror/s138.jpg
 mirror/s128.jpg
 road/s363.jpg
 drink/c22388.jpg
@@ -58,3 +52,9 @@ keys/s313.jpg
 highway/s210.jpg
 lesson/c56926.jpg
 road/s342.jpg
+parking/s334.jpg
+parking/s333.jpg
+parking/s107.jpg
+parking/s108.jpg
+parking/s326.jpg
+lesson/c88491.jpg
