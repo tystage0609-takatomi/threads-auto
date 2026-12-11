@@ -1,8 +1,3 @@
-road/s186.jpg
-road/c12886.jpg
-wheel/s057.jpg
-crosswalk/s271.jpg
-city/own_car.jpg
 crosswalk/s000.jpg
 crosswalk/s266.jpg
 road/s348.jpg
@@ -58,3 +53,8 @@ crosswalk/s023.jpg
 crosswalk/s044.jpg
 city/s014.jpg
 road/s244.jpg
+meter/s065.jpg
+meter/s079.jpg
+meter/s078.jpg
+city/s023.jpg
+road/s363.jpg
