@@ -1,8 +1,3 @@
-crosswalk/s000.jpg
-crosswalk/s266.jpg
-road/s348.jpg
-keys/c03480.jpg
-cone/s381.jpg
 keys/c43225.jpg
 keys/s309.jpg
 keys/c18987.jpg
@@ -58,3 +53,8 @@ meter/s079.jpg
 meter/s078.jpg
 city/s023.jpg
 road/s363.jpg
+city/s046.jpg
+keys/c63738.jpg
+parking/c67478.jpg
+city/s410.jpg
+road/s186.jpg
