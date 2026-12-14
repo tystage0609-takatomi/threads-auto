@@ -25,9 +25,9 @@ on:
   workflow_dispatch:
     inputs:
       kind:
-        description: "投稿の種類（daily=毎日の投稿 / recruit=指導員募集 / instagram=インスタのリールだけ）"
+        description: "投稿の種類（daily=毎日の投稿 / recruit=指導員募集 / instagram=インスタのリールだけ / weekday・weekend・recruit-auto=cron-job.org からの定時実行）"
         type: choice
-        options: [daily, recruit, instagram]
+        options: [daily, recruit, instagram, weekday, weekend, recruit-auto]
         default: daily
       dry_run:
         description: "テスト（実際には投稿しない）"
@@ -65,11 +65,13 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.kind != 'instagram'
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ "${{ inputs.kind }}" = "recruit" ]; then
-              python post.py recruit-test
-            else
-              python post.py test
-            fi
+            case "${{ inputs.kind }}" in
+              recruit) python post.py recruit-test ;;
+              recruit-auto) python post.py recruit ;;
+              weekday) python post.py weekday ;;
+              weekend) python post.py weekend ;;
+              *) python post.py test ;;
+            esac
           else
             case "${{ github.event.schedule }}" in
               *"* * 1,4") python post.py recruit ;;
@@ -89,15 +91,17 @@ jobs:
       # ここからインスタ（失敗しても Threads には影響しない）
       - name: 動画を作る道具を入れる
         id: tools
-        if: github.event_name != 'workflow_dispatch' || inputs.kind == 'instagram'
+        if: github.event_name != 'workflow_dispatch' || (inputs.kind != 'daily' && inputs.kind != 'recruit')
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-cjk
 
       - name: インスタにリールを投稿
         if: steps.tools.outcome == 'success'
         continue-on-error: true
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ inputs.kind }}" = "instagram" ]; then
             python ig_post.py "${{ inputs.post_id }}"
+          elif [ "${{ inputs.kind }}" = "recruit-auto" ]; then
+            python ig_post.py recruit
           elif [[ "${{ github.event.schedule }}" == *"* * 1,4" ]]; then
             python ig_post.py recruit
           else
