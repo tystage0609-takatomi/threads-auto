@@ -1,8 +1,3 @@
-lesson/c56926.jpg
-road/s342.jpg
-parking/s334.jpg
-parking/s333.jpg
-parking/s107.jpg
 parking/s108.jpg
 parking/s326.jpg
 lesson/c88491.jpg
@@ -58,3 +53,8 @@ night/s033.jpg
 highway/s204.jpg
 night/c98958.jpg
 road/c16258.jpg
+city/s007.jpg
+city/c49286.jpg
+city/own_car.jpg
+city/s025.jpg
+road/s237.jpg
