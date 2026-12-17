@@ -1,8 +1,3 @@
-crosswalk/s044.jpg
-city/s014.jpg
-road/s244.jpg
-meter/s065.jpg
-meter/s079.jpg
 meter/s078.jpg
 city/s023.jpg
 road/s363.jpg
@@ -58,3 +53,8 @@ road/s342.jpg
 road/s184.jpg
 wheel/s418.jpg
 lesson/c56926.jpg
+rain/c68931.jpg
+meter/s073.jpg
+rain/c65069.jpg
+rain/c91769.jpg
+lesson/c88491.jpg
