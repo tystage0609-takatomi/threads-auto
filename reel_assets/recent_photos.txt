@@ -1,9 +1,3 @@
-night/c88957.jpg
-rain/c94116.jpg
-rain/s299.jpg
-road/s348.jpg
-interior/s151.jpg
-wheel/c50546.jpg
 crosswalk/s266.jpg
 interior/c31841.jpg
 wheel/s415.jpg
@@ -58,3 +52,9 @@ night/c45680.jpg
 night/c02013.jpg
 highway/s202.jpg
 road/s186.jpg
+wheel/s053.jpg
+road/c12886.jpg
+interior/s194.jpg
+interior/s159.jpg
+crosswalk/s007.jpg
+lesson/own_lesson.jpg
