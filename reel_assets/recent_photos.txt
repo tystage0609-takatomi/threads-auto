@@ -1,8 +1,3 @@
-city/c02013.jpg
-interior/s203.jpg
-city/s000.jpg
-road/s193.jpg
-night/c47828.jpg
 night/s033.jpg
 highway/s204.jpg
 night/c98958.jpg
@@ -58,3 +53,8 @@ city/s410.jpg
 parking/s334.jpg
 keys/s309.jpg
 road/c15783.jpg
+lesson/c02290.jpg
+parking/s101.jpg
+parking/c53999.jpg
+parking/c09362.jpg
+lesson/c02290.jpg
