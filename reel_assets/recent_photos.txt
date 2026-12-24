@@ -1,9 +1,3 @@
-wheel/s058.jpg
-road/s342.jpg
-road/s184.jpg
-wheel/s418.jpg
-lesson/c56926.jpg
-rain/c68931.jpg
 meter/s073.jpg
 rain/c65069.jpg
 rain/c91769.jpg
@@ -58,3 +52,9 @@ city/s000.jpg
 city/c02013.jpg
 road/c16258.jpg
 road/s193.jpg
+interior/s203.jpg
+crosswalk/s271.jpg
+road/s237.jpg
+interior/c58452.jpg
+interior/s151.jpg
+road/s244.jpg
