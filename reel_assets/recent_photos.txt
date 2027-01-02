@@ -1,9 +1,3 @@
-rain/c95348.jpg
-rain/s303.jpg
-night/c98958.jpg
-rain/c91769.jpg
-road/s342.jpg
-keys/c63738.jpg
 keys/s313.jpg
 keys/s312.jpg
 keys/c03480.jpg
@@ -58,3 +52,9 @@ highway/s204.jpg
 highway/c88957.jpg
 highway/c20594.jpg
 road/s237.jpg
+crosswalk/s271.jpg
+city/s410.jpg
+city/own_car.jpg
+city/s002.jpg
+city/s046.jpg
+road/s193.jpg
